@@ -1,0 +1,66 @@
+<div class="product-list-container">
+  <!-- Filter Section -->
+  <app-category-filter
+    (filterChange)="onFilterChange($event)"
+  ></app-category-filter>
+
+  <!-- Loading State -->
+  @if (loading) {
+    <div class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Loading products...</p>
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (error && !loading) {
+    <div class="error-container">
+      <div class="error-content">
+        <h3>Oops! Something went wrong</h3>
+        <p>{{ error }}</p>
+        <button mat-raised-button color="primary" (click)="retryLoad()">
+          Try Again
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Products Grid -->
+  @if (!loading && !error) {
+    <div class="products-grid">
+      <!-- No Products Found -->
+      @if (products.length === 0) {
+        <div class="no-products">
+          <div class="no-products-content">
+            <h3>No products found</h3>
+            <p>Try adjusting your filters or search terms.</p>
+          </div>
+        </div>
+      }
+
+      <!-- Products List -->
+      @if (products.length > 0) {
+        <div class="products-container">
+          @for (product of products; track product.id) {
+            <app-product-card
+              [product]="product"
+              (addToCart)="onAddToCart($event)"
+              (viewDetails)="onViewDetails($event)"
+            ></app-product-card>
+          }
+        </div>
+
+        <!-- Pagination -->
+        <mat-paginator
+          [length]="totalProducts"
+          [pageSize]="pageSize"
+          [pageIndex]="currentPage"
+          [pageSizeOptions]="[6, 12, 24, 48]"
+          (page)="onPageChange($event)"
+          showFirstLastButtons
+          class="pagination"
+        ></mat-paginator>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,109 @@
+<div class="product-detail-container">
+  <!-- Loading State -->
+  @if (loading) {
+    <div class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Loading product details...</p>
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (error && !loading) {
+    <div class="error-container">
+      <div class="error-content">
+        <h3>Oops! Something went wrong</h3>
+        <p>{{ error }}</p>
+        <div class="error-actions">
+          <button mat-raised-button color="primary" (click)="retryLoad()">
+            Try Again
+          </button>
+          <button mat-button (click)="goBack()">
+            Back to Products
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Product Detail -->
+  @if (product && !loading && !error) {
+    <div class="product-detail">
+      <!-- Back Button -->
+      <div class="back-button-container">
+        <button mat-button (click)="goBack()" class="back-button">
+          <mat-icon>arrow_back</mat-icon>
+          Back to Products
+        </button>
+      </div>
+
+      <div class="product-content">
+        <!-- Product Images -->
+        <div class="product-images">
+          <div class="main-image">
+            <img
+              [src]="product.images[selectedImageIndex] || product.images[0]"
+              [alt]="product.title"
+              class="main-product-image"
+            >
+          </div>
+
+          @if (product.images.length > 1) {
+            <div class="image-thumbnails">
+              @for (image of product.images; track $index) {
+                <img
+                  [src]="image"
+                  [alt]="product.title"
+                  class="thumbnail"
+                  [class.active]="selectedImageIndex === $index"
+                  (click)="selectImage($index)"
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info">
+          <div class="product-category">
+            <mat-chip>{{ product.category.name }}</mat-chip>
+          </div>
+
+          <h1 class="product-title">{{ product.title }}</h1>
+
+          <div class="product-price">
+            ${{ product.price }}
+          </div>
+
+          <div class="product-description">
+            <h3>Description</h3>
+            <p>{{ product.description }}</p>
+          </div>
+
+          <div class="product-actions">
+            <button
+              mat-raised-button
+              color="primary"
+              (click)="addToCart()"
+              class="add-to-cart-btn"
+            >
+              <mat-icon>add_shopping_cart</mat-icon>
+              Add to Cart
+            </button>
+          </div>
+
+          <div class="product-meta">
+            <div class="meta-item">
+              <strong>Product ID:</strong> {{ product.id }}
+            </div>
+            <div class="meta-item">
+              <strong>Created:</strong> {{ product.creationAt | date:'medium' }}
+            </div>
+            <div class="meta-item">
+              <strong>Updated:</strong> {{ product.updatedAt | date:'medium' }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

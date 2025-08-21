@@ -1,0 +1,120 @@
+<div class="filter-container">
+  <div class="filter-row">
+    <!-- Search Input -->
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search products...</mat-label>
+      <input
+        matInput
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="onSearchChange()"
+        placeholder="Enter product name"
+      >
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <!-- Category Filter -->
+    <mat-form-field appearance="outline" class="category-field">
+      <mat-label>Category</mat-label>
+      <mat-select
+        [(value)]="selectedCategoryId"
+        (selectionChange)="onCategoryChange()"
+      >
+        <mat-option [value]="null">All Categories</mat-option>
+        @for (category of categories; track category.id) {
+          <mat-option [value]="category.id">
+            {{ category.name }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="filter-row">
+    <!-- Price Range -->
+    <mat-form-field appearance="outline" class="price-field">
+      <mat-label>Min Price</mat-label>
+      <input
+        matInput
+        type="number"
+        [(ngModel)]="priceMin"
+        (ngModelChange)="onPriceChange()"
+        placeholder="0"
+        min="0"
+      >
+      <span matPrefix>$</span>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="price-field">
+      <mat-label>Max Price</mat-label>
+      <input
+        matInput
+        type="number"
+        [(ngModel)]="priceMax"
+        (ngModelChange)="onPriceChange()"
+        placeholder="1000"
+        min="0"
+      >
+      <span matPrefix>$</span>
+    </mat-form-field>
+
+    <!-- Clear Filters Button -->
+    <button
+      mat-stroked-button
+      color="warn"
+      (click)="clearFilters()"
+      class="clear-btn"
+    >
+      <mat-icon>clear</mat-icon>
+      Clear Filters
+    </button>
+  </div>
+
+  <!-- Active Filters Display -->
+  @if (selectedCategoryId || searchQuery || priceMin || priceMax) {
+    <div class="active-filters">
+      <span class="filter-label">Active filters:</span>
+
+      <mat-chip-set>
+        @if (selectedCategoryId) {
+          <mat-chip
+            (removed)="selectedCategoryId = null; onCategoryChange()"
+            removable
+          >
+            Category: {{ getCategoryName(selectedCategoryId) }}
+            <mat-icon matChipRemove>cancel</mat-icon>
+          </mat-chip>
+        }
+
+        @if (searchQuery) {
+          <mat-chip
+            (removed)="searchQuery = ''; onSearchChange()"
+            removable
+          >
+            Search: "{{ searchQuery }}"
+            <mat-icon matChipRemove>cancel</mat-icon>
+          </mat-chip>
+        }
+
+        @if (priceMin !== null) {
+          <mat-chip
+            (removed)="priceMin = null; onPriceChange()"
+            removable
+          >
+            Min: ${{ priceMin }}
+            <mat-icon matChipRemove>cancel</mat-icon>
+          </mat-chip>
+        }
+
+        @if (priceMax !== null) {
+          <mat-chip
+            (removed)="priceMax = null; onPriceChange()"
+            removable
+          >
+            Max: ${{ priceMax }}
+            <mat-icon matChipRemove>cancel</mat-icon>
+          </mat-chip>
+        }
+      </mat-chip-set>
+    </div>
+  }
+</div>

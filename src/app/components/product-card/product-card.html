@@ -1,0 +1,49 @@
+<mat-card class="product-card" *ngIf="product">
+  <div class="product-image-container">
+    <img
+      mat-card-image
+      [src]="getMainImage()"
+      [alt]="product.title"
+      class="product-image"
+      (click)="onViewDetails()"
+    >
+    <div class="product-category-badge">
+      {{ product.category.name }}
+    </div>
+  </div>
+
+  <mat-card-content>
+    <mat-card-title class="product-title" (click)="onViewDetails()">
+      {{ product.title }}
+    </mat-card-title>
+
+    <p class="product-description">
+      {{ product.description | slice:0:100 }}{{ product.description.length > 100 ? '...' : '' }}
+    </p>
+
+    <div class="product-price">
+      ${{ product.price }}
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions class="product-actions">
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="onAddToCart()"
+      class="add-to-cart-btn"
+    >
+      <mat-icon>add_shopping_cart</mat-icon>
+      Add to Cart
+    </button>
+
+    <button
+      mat-button
+      color="accent"
+      (click)="onViewDetails()"
+      class="view-details-btn"
+    >
+      View Details
+    </button>
+  </mat-card-actions>
+</mat-card>
